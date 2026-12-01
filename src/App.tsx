@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import './styles/global.css'
+import { MotionConfig } from 'framer-motion'
 
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -14,27 +14,23 @@ import Footer from './components/Footer'
 export default function App() {
   useEffect(() => {
     document.documentElement.style.scrollBehavior = 'smooth'
-    
-    // Load Inter font
-    const link = document.createElement('link')
-    link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'
-    link.rel = 'stylesheet'
-    document.head.appendChild(link)
   }, [])
 
   return (
-    <div className="app">
-      <Header />
-      <main>
-        <Hero />
-        <Services />
-        <About />
-        <Portfolio />
-        <Testimonials />
-        <FAQ />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        <Header />
+        <main>
+          <Hero />
+          <Services />
+          <About />
+          <Portfolio />
+          <Testimonials />
+          <FAQ />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   )
 }

@@ -6,6 +6,14 @@ on:
   pull_request:
     branches: [ main ]
 
+# A action publica via push na branch gh-pages e precisa de escrita no repositório.
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
