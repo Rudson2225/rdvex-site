@@ -25,7 +25,7 @@ export default function Hero() {
               Soluções práticas, atendimento consultivo e prazos cumpridos.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
+              <a className="btn btn-primary" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
                 Orçamento via WhatsApp
                 <ArrowRight size={18} />
               </a>
@@ -65,7 +65,7 @@ export default function Hero() {
             className="btn btn-secondary" 
             href={`https://wa.me/${whatsapp}?text=Olá%2C%20gostaria%20de%20um%20diagnóstico`}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Iniciar conversa
           </a>

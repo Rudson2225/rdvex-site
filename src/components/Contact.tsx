@@ -3,7 +3,7 @@ import { Phone, Mail, Instagram, MapPin, Clock, MessageCircle } from 'lucide-rea
 
 export default function Contact() {
   const whatsapp = '5521987837387';
-  const email = 'rdvex.contato@gmail.com';
+  const email = 'contato@rdvex.tech';
   const instagram = '@rdvex.tech';
 
   return (
@@ -39,7 +39,7 @@ export default function Contact() {
               className="btn btn-primary" 
               href={`https://wa.me/${whatsapp}`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Abrir WhatsApp
             </a>
@@ -83,7 +83,7 @@ export default function Contact() {
               className="btn btn-secondary" 
               href="https://instagram.com/rdvex.tech"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Seguir no Instagram
             </a>

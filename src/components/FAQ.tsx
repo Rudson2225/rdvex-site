@@ -69,9 +69,12 @@ export default function FAQ() {
               transition={{ delay: i * 0.03, duration: 0.4 }}
             >
               <button
+                id={`faq-button-${i}`}
+                type="button"
                 className="faq-question"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 aria-expanded={openIndex === i}
+                aria-controls={`faq-panel-${i}`}
               >
                 <span>{faq.question}</span>
                 <motion.div
@@ -90,7 +93,12 @@ export default function FAQ() {
                     transition={{ duration: 0.2 }}
                     className="faq-answer-wrapper"
                   >
-                    <div className="faq-answer">
+                    <div
+                      id={`faq-panel-${i}`}
+                      role="region"
+                      aria-labelledby={`faq-button-${i}`}
+                      className="faq-answer"
+                    >
                       {faq.answer}
                     </div>
                   </motion.div>
@@ -107,7 +115,7 @@ export default function FAQ() {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <p>Não encontrou sua pergunta?</p>
-          <a className="btn btn-primary" href="https://wa.me/5521987837387" target="_blank" rel="noreferrer">
+          <a className="btn btn-primary" href="https://wa.me/5521987837387" target="_blank" rel="noopener noreferrer">
             Fale conosco no WhatsApp
           </a>
         </motion.div>

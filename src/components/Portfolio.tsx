@@ -87,14 +87,10 @@ export default function Portfolio() {
               <p>{project.description}</p>
               <div className="project-meta">
                 <span className="project-category">{project.category}</span>
-                {project.url ? (
-                  <a className="project-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`Ver projeto ${project.title}`}>
-                    <ExternalLink size={16} />
+                {project.url && (
+                  <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Ver projeto ${project.title}`}>
+                    <ExternalLink size={16} aria-hidden="true" />
                   </a>
-                ) : (
-                  <button className="project-link" aria-label={`Ver projeto ${project.title}`}>
-                    <ExternalLink size={16} />
-                  </button>
                 )}
               </div>
             </motion.article>
@@ -108,7 +104,7 @@ export default function Portfolio() {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <p>Tem um projeto em mente?</p>
-          <a className="btn btn-primary" href="https://wa.me/5521987837387" target="_blank" rel="noreferrer">
+          <a className="btn btn-primary" href="https://wa.me/5521987837387" target="_blank" rel="noopener noreferrer">
             Vamos conversar
           </a>
         </motion.div>

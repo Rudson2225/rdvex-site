@@ -70,11 +70,15 @@ export default function Testimonials() {
                   <h3>{testimonial.name}</h3>
                   <p>{testimonial.role}{testimonial.company ? ` • ${testimonial.company}` : ''}</p>
                 </div>
-                <Quote className="quote-icon" size={20} />
+                <Quote className="quote-icon" size={20} aria-hidden="true" />
               </div>
-              <div className="rating">
+              <div
+                className="rating"
+                role="img"
+                aria-label={`Avaliação: ${testimonial.rating} de 5 estrelas`}
+              >
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} size={16} fill="currentColor" />
+                  <Star key={i} size={16} fill="currentColor" aria-hidden="true" />
                 ))}
               </div>
               <blockquote>{testimonial.content}</blockquote>

@@ -4,7 +4,7 @@ import { Phone, Mail, Instagram, ArrowUp } from 'lucide-react';
 export default function Footer() {
   const [year] = useState(new Date().getFullYear());
   const whatsapp = '5521987837387';
-  const email = 'rdvex.contato@gmail.com';
+  const email = 'contato@rdvex.tech';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -23,13 +23,13 @@ export default function Footer() {
               desenvolvimento web e suporte técnico com excelência.
             </p>
             <div className="social-links">
-              <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+              <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                 <Phone size={18} />
               </a>
               <a href={`mailto:${email}`} aria-label="E-mail">
                 <Mail size={18} />
               </a>
-              <a href="https://instagram.com/rdvex.tech" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <a href="https://instagram.com/rdvex.tech" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <Instagram size={18} />
               </a>
             </div>
@@ -68,7 +68,7 @@ export default function Footer() {
               <Instagram size={16} />
               <span>@rdvex.tech</span>
             </div>
-            <a className="btn btn-primary btn-small" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
+            <a className="btn btn-primary btn-small" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
               Fale no WhatsApp
             </a>
           </div>
