@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="RDVEX — Informática e TI no Rio de Janeiro">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <radialGradient id="glowGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e9e4a" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#1e9e4a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#050a0f" />
+  <circle cx="1070" cy="90" r="320" fill="url(#glowGreen)" />
+  <circle cx="120" cy="600" r="300" fill="url(#glowBlue)" />
+
+  <g stroke="#1f2937" stroke-width="1" opacity="0.55">
+    <path d="M0 158H1200M0 316H1200M0 474H1200" />
+    <path d="M200 0V630M400 0V630M600 0V630M800 0V630M1000 0V630" />
+  </g>
+
+  <rect x="80" y="76" width="56" height="56" rx="14" fill="url(#accent)" />
+  <path d="M99 104l9 9 17-19" fill="none" stroke="#050a0f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+  <text x="80" y="330" fill="#e5e7eb" font-family="Inter, Arial, sans-serif" font-size="150" font-weight="700" letter-spacing="-6">RDVEX</text>
+  <rect x="84" y="368" width="120" height="6" rx="3" fill="url(#accent)" />
+  <text x="80" y="438" fill="#9ca3af" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="500">Informática e TI no Rio de Janeiro</text>
+  <text x="80" y="500" fill="#6b7280" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="400">Manutenção &#183; Redes &#183; Segurança &#183; Desenvolvimento web</text>
+
+  <g transform="translate(940 470)">
+    <rect x="0" y="0" width="180" height="72" rx="36" fill="#0b1220" stroke="#1f2937" stroke-width="2" />
+    <circle cx="36" cy="36" r="10" fill="#22c55e" />
+    <text x="58" y="44" fill="#e5e7eb" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600">rdvex.tech</text>
+  </g>
+</svg>

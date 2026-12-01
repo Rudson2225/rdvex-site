@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rudson2225.github.io/rdvex-site/sitemap.xml
