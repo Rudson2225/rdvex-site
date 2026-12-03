@@ -1,7 +1,18 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, Code, ShoppingCart, Building, Globe } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { site } from '../config/site';
 
-const projects = [
+interface Project {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  category: string;
+  tag: string;
+  url?: string;
+}
+
+const projects: Project[] = [
   {
     icon: Globe,
     title: '『𝕽𝕯』ᴰᵉᵛ Portfolio',
@@ -51,16 +62,22 @@ const projects = [
 ];
 
 export default function Portfolio() {
+  const reduceMotion = useReducedMotion();
+
+  const revealY = (delay = 0, duration = 0.6) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { delay, duration },
+        };
+
   return (
     <section id="portfolio" className="section portfolio-section">
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="section-header"
-        >
+        <motion.div {...revealY()} className="section-header">
           <h2 className="section-title">Portfolio de Projetos</h2>
           <p className="section-subtitle">
             Alguns dos projetos de desenvolvimento web e sistemas que já realizamos
@@ -71,15 +88,11 @@ export default function Portfolio() {
             <motion.article
               key={project.title}
               className="project-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05, duration: 0.5 }}
-              whileHover={{ y: -4 }}
+              {...revealY(i * 0.05, 0.5)}
             >
               <div className="project-header">
                 <div className="project-icon">
-                  <project.icon size={24} />
+                  <project.icon size={24} aria-hidden="true" />
                 </div>
                 <span className="project-tag">{project.tag}</span>
               </div>
@@ -88,50 +101,30 @@ export default function Portfolio() {
               <div className="project-meta">
                 <span className="project-category">{project.category}</span>
                 {project.url && (
-                  <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Ver projeto ${project.title}`}>
+                  <a
+                    className="project-link"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ver projeto: ${project.title}`}
+                  >
                     <ExternalLink size={16} aria-hidden="true" />
+                    <span>Ver projeto</span>
                   </a>
                 )}
               </div>
             </motion.article>
           ))}
         </div>
-        <motion.div
-          className="portfolio-cta"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
+        <motion.div className="portfolio-cta" {...revealY(0.3, 0.6)}>
           <p>Tem um projeto em mente?</p>
-          <a className="btn btn-primary" href="https://wa.me/5521987837387" target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
             Vamos conversar
           </a>
         </motion.div>
       </div>
       <style>{`
-        .portfolio-section {
-          background: var(--color-bg-base);
-        }
-        .section-header {
-          text-align: center;
-          margin-bottom: var(--space-12);
-        }
-        .section-title {
-          font-size: var(--font-size-3xl);
-          font-weight: var(--font-weight-semibold);
-          margin: 0 0 var(--space-4);
-          background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-        .section-subtitle {
-          color: var(--color-text-secondary);
-          font-size: var(--font-size-lg);
-          max-width: 600px;
-          margin: 0 auto;
-        }
+        /* Títulos/subtítulos e reduced-motion: global.css */
         .portfolio-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -140,19 +133,12 @@ export default function Portfolio() {
         }
         .project-card {
           background: rgba(17,24,39,0.6);
-          backdrop-filter: blur(12px);
           border: 1px solid rgba(255,255,255,0.06);
           border-radius: var(--radius-lg);
           padding: var(--space-6);
-          transition: all var(--transition-normal);
           display: flex;
           flex-direction: column;
           height: 100%;
-        }
-        .project-card:hover {
-          border-color: rgba(255,255,255,0.12);
-          background: rgba(17,24,39,0.8);
-          box-shadow: var(--shadow-md);
         }
         .project-header {
           display: flex;
@@ -196,6 +182,7 @@ export default function Portfolio() {
           display: flex;
           align-items: center;
           justify-content: space-between;
+          gap: var(--space-3);
           padding-top: var(--space-4);
           border-top: 1px solid rgba(255,255,255,0.06);
           margin-top: auto;
@@ -206,16 +193,25 @@ export default function Portfolio() {
           font-weight: var(--font-weight-medium);
         }
         .project-link {
-          background: transparent;
-          border: none;
-          color: var(--color-text-secondary);
-          cursor: pointer;
-          padding: var(--space-2);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--space-2);
+          min-width: 44px;
+          min-height: 44px;
+          padding: var(--space-2) var(--space-3);
           border-radius: var(--radius-sm);
-          transition: color var(--transition-fast);
+          color: var(--color-text-secondary);
+          font-size: var(--font-size-sm);
+          text-decoration: none;
+          cursor: pointer;
+          cursor: pointer;
+          transition: color var(--transition-fast), background-color var(--transition-fast);
         }
         .project-link:hover {
           color: var(--color-accent-blue);
+          background-color: rgba(59,130,246,0.08);
+          text-decoration: none;
         }
         .portfolio-cta {
           text-align: center;
@@ -229,12 +225,17 @@ export default function Portfolio() {
           font-size: var(--font-size-lg);
           margin: 0 0 var(--space-4);
         }
+        .portfolio-cta .btn {
+          min-height: 44px;
+          cursor: pointer;
+        }
+        .portfolio-cta .btn:hover {
+          transform: none;
+          opacity: 0.9;
+        }
         @media (max-width: 768px) {
           .portfolio-grid {
             grid-template-columns: 1fr;
-          }
-          .section-title {
-            font-size: var(--font-size-2xl);
           }
         }
       `}</style>

@@ -1,13 +1,13 @@
-import { useState } from 'react';
 import { Phone, Mail, Instagram, ArrowUp } from 'lucide-react';
+import { site } from '../config/site';
 
 export default function Footer() {
-  const [year] = useState(new Date().getFullYear());
-  const whatsapp = '5521987837387';
-  const email = 'contato@rdvex.tech';
+  const year = new Date().getFullYear();
+  const phoneDisplay = `+${site.whatsapp.slice(0, 2)} (${site.whatsapp.slice(2, 4)}) ${site.whatsapp.slice(4, 9)}-${site.whatsapp.slice(9)}`;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   return (
@@ -16,26 +16,26 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="logo">
-              <span className="logo-gradient">RDVEX</span>
+              <span className="logo-gradient">{site.name}</span>
             </div>
             <p className="brand-description">
-              Tecnologia para pessoas e empresas. Manutenção de computadores, 
+              Tecnologia para pessoas e empresas. Manutenção de computadores,
               desenvolvimento web e suporte técnico com excelência.
             </p>
             <div className="social-links">
-              <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <Phone size={18} />
+              <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da RDVEX">
+                <Phone size={20} aria-hidden="true" />
               </a>
-              <a href={`mailto:${email}`} aria-label="E-mail">
-                <Mail size={18} />
+              <a href={`mailto:${site.email}`} aria-label={`E-mail: ${site.email}`}>
+                <Mail size={20} aria-hidden="true" />
               </a>
-              <a href="https://instagram.com/rdvex.tech" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <Instagram size={18} />
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram da RDVEX">
+                <Instagram size={20} aria-hidden="true" />
               </a>
             </div>
           </div>
           <div className="footer-links-group">
-            <h4>Serviços</h4>
+            <h3>Serviços</h3>
             <ul>
               <li><a href="#servicos">Manutenção de PCs</a></li>
               <li><a href="#servicos">Desenvolvimento Web</a></li>
@@ -45,30 +45,29 @@ export default function Footer() {
             </ul>
           </div>
           <div className="footer-links-group">
-            <h4>Empresa</h4>
+            <h3>Empresa</h3>
             <ul>
               <li><a href="#sobre">Sobre nós</a></li>
               <li><a href="#portfolio">Portfolio</a></li>
-              <li><a href="#depoimentos">Depoimentos</a></li>
               <li><a href="#faq">FAQ</a></li>
               <li><a href="#contato">Contato</a></li>
             </ul>
           </div>
           <div className="footer-contact">
-            <h4>Contato</h4>
+            <h3>Contato</h3>
             <div className="contact-item">
-              <Phone size={16} />
-              <span>+55 (21) 98783-7387</span>
+              <Phone size={18} aria-hidden="true" />
+              <span>{phoneDisplay}</span>
             </div>
             <div className="contact-item">
-              <Mail size={16} />
-              <span>{email}</span>
+              <Mail size={18} aria-hidden="true" />
+              <span>{site.email}</span>
             </div>
             <div className="contact-item">
-              <Instagram size={16} />
-              <span>@rdvex.tech</span>
+              <Instagram size={18} aria-hidden="true" />
+              <span>@{site.instagram}</span>
             </div>
-            <a className="btn btn-primary btn-small" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-primary btn-small" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
               Fale no WhatsApp
             </a>
           </div>
@@ -77,21 +76,21 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <div className="copyright">
-            © {year} RDVEX. Todos os direitos reservados.
+            © {year} {site.name}. Todos os direitos reservados.
           </div>
           <div className="footer-meta">
-            <span>Rio de Janeiro, Brasil</span>
-            <span>•</span>
-            <span>Atendimento RJ e região</span>
+            <span>{site.city}, {site.state}, Brasil</span>
+            <span aria-hidden="true">•</span>
+            <span>Atendimento {site.state} e região</span>
           </div>
         </div>
       </div>
       <button className="scroll-top" onClick={scrollToTop} aria-label="Voltar ao topo">
-        <ArrowUp size={20} />
+        <ArrowUp size={20} aria-hidden="true" />
       </button>
       <style>{`
         .footer {
-          background: #050708;
+          background: var(--color-bg-base);
           border-top: 1px solid var(--color-border);
           color: var(--color-text-secondary);
           position: relative;
@@ -134,25 +133,28 @@ export default function Footer() {
           gap: var(--space-4);
         }
         .social-links a {
-          width: 40px;
-          height: 40px;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.06);
+          width: 44px;
+          height: 44px;
+          background: var(--color-bg-elevated);
+          border: 1px solid var(--color-border);
           border-radius: 50%;
-          display: flex;
+          display: inline-flex;
           align-items: center;
           justify-content: center;
           color: var(--color-text-secondary);
-          transition: all var(--transition-fast);
+          text-decoration: none;
+          cursor: pointer;
+          transition: background-color var(--transition-fast),
+                      color var(--transition-fast),
+                      border-color var(--transition-fast);
         }
         .social-links a:hover {
-          background: rgba(255,255,255,0.06);
-          color: var(--color-text-primary);
-          border-color: rgba(255,255,255,0.12);
-          transform: translateY(-2px);
+          background: var(--color-bg-surface);
+          color: var(--color-accent-green);
+          border-color: var(--color-border-strong);
         }
-        .footer-links-group h4,
-        .footer-contact h4 {
+        .footer-links-group h3,
+        .footer-contact h3 {
           color: var(--color-text-primary);
           font-size: var(--font-size-base);
           font-weight: var(--font-weight-semibold);
@@ -166,12 +168,18 @@ export default function Footer() {
           gap: var(--space-3);
         }
         .footer-links-group a {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
           color: var(--color-text-secondary);
           font-size: var(--font-size-sm);
-          transition: color var(--transition-fast);
+          text-decoration: none;
+          cursor: pointer;
+          transition: color var(--transition-fast), opacity var(--transition-fast);
         }
         .footer-links-group a:hover {
-          color: var(--color-text-primary);
+          color: var(--color-accent-green);
+          opacity: 0.9;
           text-decoration: none;
         }
         .footer-contact {
@@ -187,15 +195,21 @@ export default function Footer() {
           margin-bottom: var(--space-3);
         }
         .btn-small {
+          min-height: 44px;
           padding: 0.5rem 1rem;
           font-size: var(--font-size-sm);
           margin-top: var(--space-4);
           align-self: flex-start;
+          cursor: pointer;
+        }
+        .footer .btn-small:hover {
+          transform: none;
+          opacity: 0.85;
         }
         .footer-bottom {
           border-top: 1px solid var(--color-border);
           padding: var(--space-6) var(--space-4);
-          background: rgba(255,255,255,0.01);
+          background: var(--color-bg-surface);
         }
         .footer-bottom-inner {
           display: flex;
@@ -229,12 +243,12 @@ export default function Footer() {
           align-items: center;
           justify-content: center;
           box-shadow: var(--shadow-lg);
-          transition: all var(--transition-fast);
+          transition: opacity var(--transition-fast), box-shadow var(--transition-fast);
           z-index: 100;
         }
         .scroll-top:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 8px 24px -4px rgba(34,197,94,0.4);
+          opacity: 0.85;
+          box-shadow: var(--shadow-lg);
         }
         @media (max-width: 768px) {
           .footer-bottom-inner {

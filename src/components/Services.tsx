@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
   Wrench, 
   Code2, 
@@ -89,15 +89,22 @@ const services = [
 ];
 
 export default function Services() {
+  const reduceMotion = useReducedMotion();
+
+  const revealY = (delay = 0, duration = 0.6) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { delay, duration },
+        };
+
   return (
     <section id="servicos" className="section">
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...revealY()} className="section-header">
           <h2 className="section-title">Serviços Completos de TI</h2>
           <p className="section-subtitle">
             Soluções de informática e tecnologia para manter seu negócio e equipamentos funcionando com excelência
@@ -105,17 +112,13 @@ export default function Services() {
         </motion.div>
         <div className="services-grid">
           {services.map((service, i) => (
-            <motion.article 
-              key={service.title} 
+            <motion.article
+              key={service.title}
               className="service-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05, duration: 0.5 }}
-              whileHover={{ y: -4 }}
+              {...revealY(i * 0.05, 0.5)}
             >
               <div className="service-icon" style={{ color: service.color }}>
-                <service.icon size={28} />
+                <service.icon size={28} aria-hidden="true" />
               </div>
               <h3>{service.title}</h3>
               <p>{service.desc}</p>
@@ -124,24 +127,7 @@ export default function Services() {
         </div>
       </div>
       <style>{`
-        .section-title {
-          font-size: var(--font-size-3xl);
-          font-weight: var(--font-weight-semibold);
-          text-align: center;
-          margin: 0 0 var(--space-4);
-          background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-        .section-subtitle {
-          text-align: center;
-          color: var(--color-text-secondary);
-          font-size: var(--font-size-lg);
-          max-width: 700px;
-          margin: 0 auto var(--space-12);
-          line-height: var(--line-height-normal);
-        }
+        /* Títulos/subtítulos e reduced-motion: global.css */
         .services-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -149,17 +135,9 @@ export default function Services() {
         }
         .service-card {
           background: rgba(17,24,39,0.5);
-          backdrop-filter: blur(12px);
           border: 1px solid rgba(255,255,255,0.06);
           border-radius: var(--radius-lg);
           padding: var(--space-6);
-          transition: all var(--transition-normal);
-          cursor: default;
-        }
-        .service-card:hover {
-          border-color: rgba(255,255,255,0.12);
-          box-shadow: 0 8px 24px -8px rgba(0,0,0,0.5);
-          background: rgba(17,24,39,0.8);
         }
         .service-icon {
           width: 56px;
@@ -187,9 +165,6 @@ export default function Services() {
         @media (max-width: 768px) {
           .services-grid {
             grid-template-columns: 1fr;
-          }
-          .section-title {
-            font-size: var(--font-size-2xl);
           }
         }
       `}</style>

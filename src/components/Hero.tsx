@@ -1,20 +1,35 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Clock, Sparkles } from 'lucide-react';
+import { site } from '../config/site';
 
 export default function Hero() {
-  const whatsapp = '5521987837387';
+  const reduceMotion = useReducedMotion();
+
+  const revealY = (delay = 0) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6, delay },
+        };
+
+  const revealScale = (delay = 0) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, scale: 0.95 },
+          animate: { opacity: 1, scale: 1 },
+          transition: { duration: 0.6, delay },
+        };
 
   return (
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-content">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <motion.div {...revealY()}>
             <span className="hero-badge">
-              <Sparkles size={16} />
+              <Sparkles size={16} aria-hidden="true" />
               Manutenção e desenvolvimento TI
             </span>
             <h1 className="hero-title">
@@ -25,45 +40,40 @@ export default function Hero() {
               Soluções práticas, atendimento consultivo e prazos cumpridos.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-primary" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
                 Orçamento via WhatsApp
-                <ArrowRight size={18} />
+                <ArrowRight size={18} aria-hidden="true" />
               </a>
               <a className="btn btn-ghost" href="#servicos">
                 Ver serviços
-                <ArrowRight size={16} />
+                <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
             <div className="trust">
               <div className="trust-item">
-                <Clock size={16} />
+                <Clock size={16} aria-hidden="true" />
                 <span>Atendimento rápido</span>
               </div>
-              <div className="trust-separator">•</div>
+              <div className="trust-separator" aria-hidden="true">•</div>
               <div className="trust-item">
-                <ShieldCheck size={16} />
+                <ShieldCheck size={16} aria-hidden="true" />
                 <span>Garantia nos serviços</span>
               </div>
-              <div className="trust-separator">•</div>
+              <div className="trust-separator" aria-hidden="true">•</div>
               <div className="trust-item">
-                <Sparkles size={16} />
+                <Sparkles size={16} aria-hidden="true" />
                 <span>Transparência total</span>
               </div>
             </div>
           </motion.div>
         </div>
-        <motion.div 
-          className="hero-card"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <motion.div className="hero-card" {...revealScale(0.2)}>
           <div className="card-glow" />
-          <h3>Diagnóstico gratuito</h3>
+          <h2 className="hero-card-title">Diagnóstico gratuito</h2>
           <p>Envie uma mensagem agora e receba uma avaliação inicial sem compromisso.</p>
           <a 
             className="btn btn-secondary" 
-            href={`https://wa.me/${whatsapp}?text=Olá%2C%20gostaria%20de%20um%20diagnóstico`}
+            href={`${site.whatsappUrl}?text=Olá%2C%20gostaria%20de%20um%20diagnóstico`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -72,64 +82,10 @@ export default function Hero() {
         </motion.div>
       </div>
       <style>{`
-        .hero {
-          padding: var(--space-16) 0 var(--space-12);
-          background: radial-gradient(800px 400px at 20% -10%, rgba(34,197,94,0.15), transparent 60%),
-                      radial-gradient(600px 300px at 90% 0%, rgba(59,130,246,0.15), transparent 60%),
-                      var(--color-bg-base);
-          min-height: 80vh;
-          display: flex;
-          align-items: center;
-        }
-        .hero-grid {
-          display: grid;
-          gap: var(--space-12);
-          align-items: center;
-        }
-        .hero-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: var(--space-2);
-          padding: var(--space-2) var(--space-4);
-          background: rgba(34,197,94,0.1);
-          border: 1px solid rgba(34,197,94,0.2);
-          border-radius: var(--radius-full);
-          color: var(--color-accent-green);
-          font-size: var(--font-size-sm);
-          font-weight: var(--font-weight-medium);
-          margin-bottom: var(--space-6);
-        }
-        .hero-title {
-          font-size: clamp(2rem, 5vw, 3.5rem);
-          font-weight: var(--font-weight-semibold);
-          line-height: var(--line-height-tight);
-          letter-spacing: -0.02em;
-          margin: 0 0 var(--space-6);
-          background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-        .hero-subtitle {
-          font-size: var(--font-size-lg);
-          color: var(--color-text-secondary);
-          line-height: var(--line-height-normal);
-          margin: 0 0 var(--space-8);
-          max-width: 600px;
-        }
-        .hero-actions {
-          display: flex;
-          flex-wrap: wrap;
-          gap: var(--space-4);
-          margin-bottom: var(--space-8);
-        }
+        /* Estilos exclusivos do Hero: os gerais vivem em global.css */
         .trust {
-          display: flex;
           flex-wrap: wrap;
           align-items: center;
-          gap: var(--space-4);
-          color: var(--color-text-secondary);
-          font-size: var(--font-size-sm);
         }
         .trust-item {
           display: flex;
@@ -139,44 +95,59 @@ export default function Hero() {
         .trust-separator {
           opacity: 0.3;
         }
+        .hero-actions .btn,
+        .hero-card .btn {
+          min-height: 44px;
+          cursor: pointer;
+        }
+        /* Hover sem transform: feedback por cor/opacidade */
+        .hero .btn-primary:hover {
+          transform: none;
+          filter: none;
+          opacity: 0.88;
+        }
+        .hero .btn-secondary:hover,
+        .hero .btn-ghost:hover {
+          transform: none;
+        }
         .hero-card {
-          position: relative;
-          background: rgba(17,24,39,0.7);
-          backdrop-filter: blur(12px) saturate(140%);
-          border: 1px solid rgba(255,255,255,0.06);
-          border-radius: var(--radius-lg);
-          padding: var(--space-8);
-          box-shadow: var(--shadow-lg);
           overflow: hidden;
         }
-        .card-glow {
+        .hero-card .card-glow {
           position: absolute;
           top: -50%;
           right: -50%;
+          bottom: auto;
+          left: auto;
           width: 200%;
           height: 200%;
           background: conic-gradient(from 0deg, transparent, rgba(34,197,94,0.1), transparent 30%);
-          animation: rotate 20s linear infinite;
+          opacity: 1;
+          filter: none;
           pointer-events: none;
+          z-index: 0;
         }
-        @keyframes rotate {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        .hero-card h3 {
+        .hero-card > *:not(.card-glow) {
           position: relative;
+          z-index: 1;
+        }
+        .hero-card-title {
           font-size: var(--font-size-2xl);
           margin: 0 0 var(--space-4);
           color: var(--color-text-primary);
         }
-        .hero-card p {
-          position: relative;
-          color: var(--color-text-secondary);
-          margin: 0 0 var(--space-6);
-          line-height: var(--line-height-normal);
-        }
-        .hero-card .btn {
-          position: relative;
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-card {
+            backdrop-filter: blur(12px) saturate(140%);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+          }
+          .hero-card .card-glow {
+            animation: hero-glow-rotate 20s linear infinite;
+          }
+          @keyframes hero-glow-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
         }
         @media (min-width: 1024px) {
           .hero-grid {

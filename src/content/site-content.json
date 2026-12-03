@@ -2,6 +2,7 @@
   "meta": {
     "siteName": "RDVEX",
     "tagline": "Informática e TI no Rio de Janeiro",
+    "url": "https://rdvex.pages.dev",
     "language": "pt-BR"
   },
   "hero": {
@@ -152,51 +153,42 @@
     ]
   },
   "hours": {
-    "weekdays": "Segunda a Sexta: 9h às 18h",
+    "weekdays": "Seg-Sex: 9h às 18h",
     "saturday": "Sábado: 9h às 13h",
     "closed": "Domingo: fechado"
   },
-  "testimonials": [
-    {
-      "name": "Mariana Souza",
-      "role": "Proprietária de salão, Copacabana",
-      "text": "Meu notebook estava extremamente lento e com vírus. A RDVEX fez limpeza, formatação e configurou tudo. Em 2 dias estava funcionando como novo e o preço foi justo. Atendimento muito atencioso."
-    },
-    {
-      "name": "Roberto Lima",
-      "role": "Contador, Tijuca",
-      "text": "Precisava recuperar documentos do meu HD antigo. Eles avaliaram sem cobrar e conseguiram recuperar quase tudo. Também configuraram backup na nuvem para não correr risco de novo. Recomendo demais."
-    },
-    {
-      "name": "Ana Paula Mendes",
-      "role": "E-commerce, Barra da Tijuca",
-      "text": "Contratei para criar a loja virtual e suporte de rede no escritório. Site ficou rápido, bonito e já estamos vendendo. O suporte remoto resolve tudo em minutos. Parceria de confiança."
-    }
-  ],
   "faq": [
     {
-      "question": "Vocês atendem em domicílio?",
-      "answer": "Sim. Atendemos presencialmente no Rio de Janeiro e região metropolitana. Para fora da área cobramos taxa de deslocamento, avaliada previamente."
+      "question": "Vocês atendem presencialmente ou apenas remoto?",
+      "answer": "Atendemos ambos! Para manutenção, formatação e instalação fazemos visitas presenciais no Rio de Janeiro e região. Para suporte técnico, configuração de software e consultoria, oferecemos suporte remoto eficiente."
     },
     {
-      "question": "Quanto tempo leva uma formatação?",
-      "answer": "Geralmente entre 3 a 6 horas úteis, dependendo do volume de backup e programas a instalar. Avisamos o prazo exato após o diagnóstico."
+      "question": "Quanto tempo leva para formatar um computador?",
+      "answer": "O tempo depende da quantidade de programas e drivers a instalar e do estado do equipamento. Avaliamos cada caso e informamos o que será feito antes de executar o serviço."
     },
     {
-      "question": "Vocês fazem recuperação de dados?",
-      "answer": "Sim. Fazemos avaliação inicial sem custo. A recuperação depende do estado do disco. Se possível, informamos taxa e prazo antes de iniciar."
+      "question": "Fazem recuperação de dados de HD com defeito?",
+      "answer": "Sim. Avaliamos o caso e tentamos recuperar dados em laboratório. Para HDs com falha física, encaminhamos a serviços especializados parceiros com segurança e confidencialidade."
     },
     {
-      "question": "Atendem empresas pequenas?",
-      "answer": "Sim. Oferecemos suporte sob demanda, manutenção preventiva, rede Wi-Fi, segurança digital e consultoria TI para pequenas empresas."
+      "question": "Qual o prazo para desenvolvimento de sites?",
+      "answer": "O cronograma depende do escopo de cada projeto. Definimos as etapas, as entregas e os detalhes no orçamento antes de iniciar o desenvolvimento."
     },
     {
-      "question": "Como funciona o suporte remoto?",
-      "answer": "Agendamos um horário rápido. Você instala uma ferramenta de acesso seguro, compartilhamos a tela e resolvemos o problema sem você precisar sair de casa."
+      "question": "Oferecem garantia nos serviços?",
+      "answer": "Os serviços são acompanhados após a entrega e as peças seguem a garantia do fabricante. As condições de suporte e cobertura são informadas no orçamento de cada serviço."
     },
     {
-      "question": "Dão garantia nos serviços?",
-      "answer": "Sim. Serviços de manutenção e instalação têm garantia de 30 dias. Peças trocadas têm garantia de fabricante. Detalhes são informados no orçamento."
+      "question": "Atendem empresas com contrato de suporte mensal?",
+      "answer": "Sim, oferecemos planos de suporte mensal para empresas com atendimento prioritário, manutenção preventiva agendada e relatórios de saúde dos sistemas."
+    },
+    {
+      "question": "Cobram para diagnóstico?",
+      "answer": "O diagnóstico inicial é gratuito via WhatsApp. Se for necessário avaliar presencialmente ou com softwares específicos, informamos previamente o valor e pedimos autorização."
+    },
+    {
+      "question": "Trabalham com notebooks e desktops de todas as marcas?",
+      "answer": "Sim, atendemos Dell, HP, Lenovo, Acer, Apple, customizados e qualquer outra marca. Também trabalhamos com periféricos, impressoras e dispositivos móveis."
     }
   ],
   "cta": {
@@ -209,13 +201,13 @@
       },
       {
         "label": "Enviar e-mail",
-        "link": "mailto:contato@rdvex.tech"
+        "link": "mailto:rdvex.contato@gmail.com"
       }
     ]
   },
   "contact": {
     "whatsapp": "+55 (21) 98783-7387",
-    "email": "contato@rdvex.tech",
+    "email": "rdvex.contato@gmail.com",
     "instagram": "@rdvex.tech"
   }
 }
