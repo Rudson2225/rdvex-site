@@ -592,3 +592,1063 @@ body .mobile-nav a {
     border: 1px solid ButtonText;
   }
 }
+
+/* == UNIDADE C: BOTÕES == */
+
+/* 1. btn-primary: brilho interno na borda superior (estilo Glow Button / Magic UI) */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.btn-primary:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--shadow-glow-green);
+}
+
+/* 3. Deslocamento da seta (ArrowRight) no hover do btn-primary */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary svg {
+    transition: transform var(--transition-fast);
+  }
+  .btn-primary:hover svg {
+    transform: translateX(6px);
+  }
+}
+
+/* 4. btn-secondary translúcido com borda fina */
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-border-strong);
+}
+
+/* == UNIDADE B: HERO == */
+
+/* Hero mais compacto: título aproximado do topo da página */
+.hero {
+  padding-top: var(--space-12);
+  min-height: 66dvh;
+  /* Malha de pontos (dot pattern) com iluminação suave (glow) — paleta oficial apenas */
+  background-image:
+    radial-gradient(rgba(107, 255, 53, 0.5) 1px, transparent 1px),
+    radial-gradient(900px 450px at 15% -10%, rgba(107, 255, 53, 0.10), transparent 60%),
+    radial-gradient(700px 350px at 95% 0%, rgba(107, 255, 53, 0.05), transparent 60%);
+  background-color: var(--color-bg-base);
+  background-size: 24px 24px, 900px 450px, 700px 350px;
+  background-position: 0 0, 15% -10%, 95% 0%;
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+
+/* Card terminal / janela técnica (estilo vidro adaptado do hero-card) */
+.terminal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  background: rgba(13, 18, 25, 0.55);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: rgba(17, 21, 27, 0.45);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+}
+.terminal-controls {
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+.terminal-controls span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+}
+.terminal-title {
+  flex: 1;
+  color: var(--color-text-primary);
+}
+.terminal-body {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+.terminal-list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.terminal-item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.terminal-prompt {
+  flex-shrink: 0;
+  color: var(--color-accent-green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--font-size-sm);
+  margin-top: 0.1em;
+  line-height: 1;
+}
+.terminal-service-title {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-1);
+  letter-spacing: -0.01em;
+}
+.terminal-service-desc {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+@media (forced-colors: active) {
+  .terminal { border: 1px solid CanvasText; }
+  .terminal-bar { border-bottom: 1px solid CanvasText; }
+  .terminal-controls span { border: 1px solid CanvasText; }
+}
+
+/* == UNIDADE E: SECOES == */
+/* Refinamento visual das secoes Sobre, Portfolio, FAQ e Contato.
+   Bordas finas, tipografia hierarquica, alvos de toque >= 44px,
+   navegação por teclado mantida e prefers-reduced-motion respeitado.
+   As classes compartilhadas (.section-title, .section-subtitle, .btn,
+   .card) continuam definidas nas secoes anteriores deste arquivo. */
+
+/* ---------- Sobre ---------- */
+.about-section {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.about-section .section-title {
+  text-align: left;
+  margin-bottom: var(--space-6);
+}
+.about-grid {
+  display: grid;
+  gap: var(--space-10);
+  align-items: start;
+}
+.about-text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+  margin: 0 0 var(--space-6);
+  max-width: var(--measure);
+}
+.about-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+.about-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+.card-header {
+  background: linear-gradient(135deg, rgba(107,255,53,0.08), rgba(59,130,246,0.08));
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.card-header h3 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+.card-content {
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+.why-item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.why-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-green);
+  flex-shrink: 0;
+}
+.why-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+.why-desc {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+}
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+/* ---------- Portfolio ---------- */
+.portfolio-section {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+.project-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
+}
+.project-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  background-color: var(--color-bg-elevated);
+}
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+.project-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(107,255,53,0.12), rgba(59,130,246,0.12));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-green);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.project-tag {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  background: rgba(255,255,255,0.03);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.project-card h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-primary);
+}
+.project-card p {
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-6);
+  line-height: var(--line-height-normal);
+  font-size: var(--font-size-sm);
+  flex-grow: 1;
+}
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: auto;
+}
+.project-category {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--color-accent-blue);
+  border-color: var(--color-accent-blue);
+  background-color: rgba(59,130,246,0.08);
+}
+.portfolio-cta {
+  text-align: center;
+  padding: var(--space-8);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.portfolio-cta p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  margin: 0 0 var(--space-4);
+}
+@media (max-width: 768px) {
+  .portfolio-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- FAQ ---------- */
+.faq-section {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto var(--space-12);
+}
+.faq-item {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+  transition: border-color var(--transition-normal), background-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+.faq-item:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-elevated);
+}
+.faq-question {
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+.faq-question:hover,
+.faq-question:focus-visible {
+  color: var(--color-accent-green);
+}
+.faq-question span {
+  flex: 1;
+  line-height: var(--line-height-snug);
+}
+.faq-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform var(--transition-normal), color var(--transition-fast);
+}
+.faq-item:hover .faq-chevron,
+.faq-question:focus-visible .faq-chevron {
+  color: var(--color-accent-green);
+}
+.faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-normal);
+}
+.faq-answer-wrapper.is-open {
+  grid-template-rows: 1fr;
+}
+.faq-answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.faq-answer {
+  margin: 0;
+  padding: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+  font-size: var(--font-size-sm);
+}
+.faq-cta {
+  text-align: center;
+  padding: var(--space-8);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  max-width: 600px;
+  margin: 0 auto;
+}
+.faq-cta p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  margin: 0 0 var(--space-4);
+}
+.faq-cta .btn {
+  min-height: 44px;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .faq-question { padding: var(--space-4); font-size: var(--font-size-sm); }
+  .faq-answer { padding: var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer-wrapper { transition: none; }
+}
+
+/* ---------- Contato ---------- */
+.contact-section {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+.contact-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color var(--transition-normal), background-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+.contact-card:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+.contact-card.primary {
+  background: linear-gradient(135deg, rgba(107,255,53,0.10), rgba(59,130,246,0.10));
+  border-color: rgba(107,255,53,0.20);
+}
+.contact-card.primary:hover {
+  border-color: rgba(107,255,53,0.35);
+}
+.contact-icon {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  background: var(--color-bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-green);
+  border: 1px solid var(--color-border);
+}
+.contact-card h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+.contact-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-2);
+  word-break: break-word;
+}
+.contact-desc {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--space-6);
+  flex-grow: 1;
+}
+.contact-hours {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin: var(--space-2) 0;
+}
+.contact-card .btn {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  cursor: pointer;
+}
+.contact-card .btn:hover { opacity: 0.9; }
+.contact-card .btn.btn-primary { color: var(--color-cta-text); }
+.contact-card .btn.btn-secondary { color: var(--color-text-primary); }
+.contact-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-info { flex-direction: column; align-items: center; }
+}
+/* == UNIDADE A: HEADER == */
+/* Header RDVEX: vidro fosco reforçado, logo sem fundo sólido e WhatsApp compacto com status online */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: rgba(17, 21, 27, 0.6);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast), backdrop-filter var(--transition-normal);
+}
+
+.nav.scrolled {
+  background: rgba(17, 21, 27, 0.95);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-4);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.logo svg {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 100%;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current] {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.nav-links a:not([aria-current]):hover {
+  opacity: 0.75;
+}
+
+.btn-whatsapp {
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  gap: var(--space-2);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent-green);
+  box-shadow: var(--shadow-glow-green);
+  display: inline-block;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.15); }
+}
+
+.status-dot.online {
+  animation: status-pulse 2.5s ease-in-out infinite;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.menu-btn:hover {
+  background: var(--color-bg-elevated);
+  color: var(--color-accent-green);
+}
+
+.mobile-menu {
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.mobile-nav a:not([aria-current]):hover {
+  color: var(--color-accent-green);
+}
+
+.mobile-actions {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.icon-link:hover {
+  color: var(--color-accent-green);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-elevated);
+}
+
+.menu-btn:focus-visible,
+.nav-links a:focus-visible,
+.nav .btn:focus-visible,
+.mobile-nav a:focus-visible,
+.icon-link:focus-visible,
+.btn-whatsapp:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .nav-inner { gap: var(--space-3); }
+  .logo svg { height: 28px; }
+  .btn-whatsapp {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-links { display: flex; }
+  .menu-btn { display: none; }
+  .mobile-menu { display: none; }
+}
+
+/* Reduced motion: respeita preferencia do usuario (unidade A) */
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .status-dot.online {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+/* == UNIDADE D: SERVIÇOS == */
+/* Bento Grid assimétrico (estilo Magic UI) para a seção #servicos.
+   Grade base de 12 colunas; cada card define span de coluna/linha via estilo inline
+   (definido em Services.tsx). Linhas crescem conforme o conteúdo (minmax). */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(170px, auto);
+  gap: var(--space-6);
+  grid-auto-flow: dense;
+}
+.services-grid > .service-card {
+  background: rgba(21, 27, 36, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+.services-grid > .service-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+.service-card--large {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.service-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.service-card--large .service-icon {
+  width: 64px;
+  height: 64px;
+}
+.services-grid > .service-card h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+}
+.service-card--large h3 { font-size: var(--font-size-xl); }
+.services-grid > .service-card p {
+  color: var(--color-text-secondary);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+/* Quebra o Bento em coluna única em telas pequenas (sobrepõe o estilo inline com !important). */
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: auto !important;
+    grid-auto-flow: row !important;
+  }
+  .services-grid > .service-card {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+  .service-card--large {
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .service-card--large h3 { font-size: var(--font-size-lg); }
+}
+
+/* == CORRECAO SERVICOS BENTO == */
+/* Bento equilibrado: no máximo 2 colunas por card, até 3 colunas no desktop,
+   2 em tablet, 1 em mobile. gap consistente e sem cards desproporcionalmente altos. */
+.services-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-auto-rows: auto !important;
+  grid-auto-flow: row !important;
+  gap: var(--space-5) !important;
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-5) !important;
+  }
+}
+
+.services-grid > .service-card {
+  grid-column: span 1 !important;
+  grid-row: span 1 !important;
+  padding: var(--space-5) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.service-card--large {
+  grid-column: span 2 !important;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+}
+.service-card--large .service-icon {
+  width: 56px;
+  height: 56px;
+}
+.service-card--large h3 {
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    gap: var(--space-4) !important;
+  }
+  .services-grid > .service-card {
+    padding: var(--space-4) !important;
+  }
+}
+
+/* == CORRECAO HERO CARD == */
+/* Refinamento do card de servicos do Hero: painel tecnico limpo,
+   sem aparencia de janela de terminal (sem barra de janela, sem sinais $).
+   Mantem vidro fosco, borda fina e sem caixa de fundo solida. */
+.terminal-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.terminal-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.terminal-service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.terminal-service-title {
+  display: block;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+}
+.terminal-service-desc {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+@media (forced-colors: active) {
+  .terminal-item { border-bottom: 1px solid CanvasText; }
+}
+
+/* == CORRECAO HERO CARD == */
+/* Painel tecnico limpo do Hero: vidro fosco, borda fina, sem aparencia de janela de terminal.
+   Substitui .terminal (barras de janela, sinais $, fonte monospace). Sem CTA dentro do card.
+   Servicos com titulos e descricoes exatos de src/content/site-content.json. */
+.tech-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: var(--shadow-sm);
+}
+.tech-panel-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+.tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.tech-title {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+.tech-desc {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+@media (forced-colors: active) {
+  .tech-panel {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* == CORRECAO SERVICOS BENTO == */
+/* Bento equilibrado da secao #servicos:
+   Desktop (>=1024px): 3 colunas | Tablet (768px-1023px): 2 colunas | Mobile (<768px): 1 coluna.
+   gap consistente (var(--space-6)); apenas cards destacados (1-3) ocupam gridColumn: span 2;
+   padding interno uniforme (var(--space-6)); bordas finas e border-radius preservados.
+   Este bloco e aplicado apos o bloco existente e portanto tem precedência em cascata. */
+.services-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-auto-rows: auto !important;
+  grid-auto-flow: row !important;
+  gap: var(--space-6) !important;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-6) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    grid-auto-flow: row !important;
+    gap: var(--space-6) !important;
+  }
+  .services-grid > .service-card {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+    padding: var(--space-6) !important;
+  }
+  .service-card--large {
+    grid-column: span 1 !important;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.services-grid > .service-card {
+  grid-column: span 1 !important;
+  grid-row: span 1 !important;
+  padding: var(--space-6) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.service-card--large {
+  grid-column: span 2 !important;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+}
+.service-card--large .service-icon {
+  width: 56px;
+  height: 56px;
+}
+.service-card--large h3 {
+  font-size: var(--font-size-lg);
+}
+
+/* Espaco adequado entre o cabecalho da secao e o grid de servicos */
+#servicos .section-header {
+  margin-bottom: var(--space-8) !important;
+}
+
+/* == CORRECAO PORTFOLIO CTA CENTER == */
+.portfolio-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

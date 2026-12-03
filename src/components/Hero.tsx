@@ -68,17 +68,29 @@ export default function Hero() {
           </motion.div>
         </div>
         <motion.div className="hero-card" {...revealScale(0.2)}>
-          <div className="card-glow" />
-          <h2 className="hero-card-title">Diagnóstico gratuito</h2>
-          <p>Envie uma mensagem agora e receba uma avaliação inicial sem compromisso.</p>
-          <a 
-            className="btn btn-secondary" 
-            href={`${site.whatsappUrl}?text=Olá%2C%20gostaria%20de%20um%20diagnóstico`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Iniciar conversa
-          </a>
+          <div className="tech-panel" aria-label="Serviços da RDVEX">
+            <h2 className="tech-panel-title">Nossos serviços</h2>
+            <ul className="tech-list">
+              <li className="tech-item">
+                <h3 className="tech-title">Manutenção de computadores</h3>
+                <p className="tech-desc">
+                  Diagnóstico completo e correção de falhas em desktops e notebooks. Desempenho, estabilidade e longevidade para seu equipamento.
+                </p>
+              </li>
+              <li className="tech-item">
+                <h3 className="tech-title">Desenvolvimento web</h3>
+                <p className="tech-desc">
+                  Sites responsivos, rápidos e otimizados para Google. Código limpo e escalável com foco em conversão.
+                </p>
+              </li>
+              <li className="tech-item">
+                <h3 className="tech-title">Suporte remoto</h3>
+                <p className="tech-desc">
+                  Atendimento rápido via acesso remoto seguro. Resolução de problemas sem sair de casa ou do escritório.
+                </p>
+              </li>
+            </ul>
+          </div>
         </motion.div>
       </div>
       <style>{`
@@ -95,8 +107,7 @@ export default function Hero() {
         .trust-separator {
           opacity: 0.3;
         }
-        .hero-actions .btn,
-        .hero-card .btn {
+        .hero-actions .btn {
           min-height: 44px;
           cursor: pointer;
         }
@@ -106,53 +117,15 @@ export default function Hero() {
           filter: none;
           opacity: 0.88;
         }
-        .hero .btn-secondary:hover,
         .hero .btn-ghost:hover {
           transform: none;
         }
         .hero-card {
           overflow: hidden;
         }
-        .hero-card .card-glow {
-          position: absolute;
-          top: -50%;
-          right: -50%;
-          bottom: auto;
-          left: auto;
-          width: 200%;
-          height: 200%;
-          background: conic-gradient(from 0deg, transparent, rgba(34,197,94,0.1), transparent 30%);
-          opacity: 1;
-          filter: none;
-          pointer-events: none;
-          z-index: 0;
-        }
-        .hero-card > *:not(.card-glow) {
+        .hero-card > * {
           position: relative;
           z-index: 1;
-        }
-        .hero-card-title {
-          font-size: var(--font-size-2xl);
-          margin: 0 0 var(--space-4);
-          color: var(--color-text-primary);
-        }
-        @media (prefers-reduced-motion: no-preference) {
-          .hero-card {
-            backdrop-filter: blur(12px) saturate(140%);
-            -webkit-backdrop-filter: blur(12px) saturate(140%);
-          }
-          .hero-card .card-glow {
-            animation: hero-glow-rotate 20s linear infinite;
-          }
-          @keyframes hero-glow-rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-        }
-        @media (min-width: 1024px) {
-          .hero-grid {
-            grid-template-columns: 1.2fr 0.8fr;
-          }
         }
         @media (max-width: 768px) {
           .hero {

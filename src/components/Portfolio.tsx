@@ -63,7 +63,6 @@ const projects: Project[] = [
 
 export default function Portfolio() {
   const reduceMotion = useReducedMotion();
-
   const revealY = (delay = 0, duration = 0.6) =>
     reduceMotion
       ? {}
@@ -73,7 +72,6 @@ export default function Portfolio() {
           viewport: { once: true },
           transition: { delay, duration },
         };
-
   return (
     <section id="portfolio" className="section portfolio-section">
       <div className="container">
@@ -123,122 +121,6 @@ export default function Portfolio() {
           </a>
         </motion.div>
       </div>
-      <style>{`
-        /* Títulos/subtítulos e reduced-motion: global.css */
-        .portfolio-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-          gap: var(--space-6);
-          margin-bottom: var(--space-12);
-        }
-        .project-card {
-          background: rgba(17,24,39,0.6);
-          border: 1px solid rgba(255,255,255,0.06);
-          border-radius: var(--radius-lg);
-          padding: var(--space-6);
-          display: flex;
-          flex-direction: column;
-          height: 100%;
-        }
-        .project-header {
-          display: flex;
-          align-items: flex-start;
-          justify-content: space-between;
-          margin-bottom: var(--space-4);
-        }
-        .project-icon {
-          width: 48px;
-          height: 48px;
-          border-radius: var(--radius-md);
-          background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(59,130,246,0.15));
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: var(--color-accent-green);
-          border: 1px solid rgba(255,255,255,0.06);
-        }
-        .project-tag {
-          font-size: var(--font-size-xs);
-          color: var(--color-text-muted);
-          background: rgba(255,255,255,0.03);
-          padding: var(--space-1) var(--space-3);
-          border-radius: var(--radius-full);
-          border: 1px solid rgba(255,255,255,0.06);
-        }
-        .project-card h3 {
-          font-size: var(--font-size-lg);
-          font-weight: var(--font-weight-semibold);
-          margin: 0 0 var(--space-3);
-          color: var(--color-text-primary);
-        }
-        .project-card p {
-          color: var(--color-text-secondary);
-          margin: 0 0 var(--space-6);
-          line-height: var(--line-height-normal);
-          flex-grow: 1;
-          font-size: var(--font-size-sm);
-        }
-        .project-meta {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--space-3);
-          padding-top: var(--space-4);
-          border-top: 1px solid rgba(255,255,255,0.06);
-          margin-top: auto;
-        }
-        .project-category {
-          font-size: var(--font-size-xs);
-          color: var(--color-text-muted);
-          font-weight: var(--font-weight-medium);
-        }
-        .project-link {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: var(--space-2);
-          min-width: 44px;
-          min-height: 44px;
-          padding: var(--space-2) var(--space-3);
-          border-radius: var(--radius-sm);
-          color: var(--color-text-secondary);
-          font-size: var(--font-size-sm);
-          text-decoration: none;
-          cursor: pointer;
-          cursor: pointer;
-          transition: color var(--transition-fast), background-color var(--transition-fast);
-        }
-        .project-link:hover {
-          color: var(--color-accent-blue);
-          background-color: rgba(59,130,246,0.08);
-          text-decoration: none;
-        }
-        .portfolio-cta {
-          text-align: center;
-          padding: var(--space-8);
-          background: rgba(17,24,39,0.4);
-          border: 1px solid rgba(255,255,255,0.06);
-          border-radius: var(--radius-lg);
-        }
-        .portfolio-cta p {
-          color: var(--color-text-secondary);
-          font-size: var(--font-size-lg);
-          margin: 0 0 var(--space-4);
-        }
-        .portfolio-cta .btn {
-          min-height: 44px;
-          cursor: pointer;
-        }
-        .portfolio-cta .btn:hover {
-          transform: none;
-          opacity: 0.9;
-        }
-        @media (max-width: 768px) {
-          .portfolio-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      `}</style>
     </section>
   );
 }
